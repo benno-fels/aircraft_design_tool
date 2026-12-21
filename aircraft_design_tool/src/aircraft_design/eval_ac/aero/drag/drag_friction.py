@@ -12,7 +12,7 @@ import numpy as np
 
 
 
-def calc_friction_drag_main(aircraft_geo, wings_aero, mtow,
+def calc_friction_drag_main(aircraft_geo, mtow,
                             flow_data):
     #
     # read input
@@ -26,7 +26,7 @@ def calc_friction_drag_main(aircraft_geo, wings_aero, mtow,
     htp_geo  = aircraft_geo["htp"]
     vtp_geo  = aircraft_geo["vtp"]
     
-    ref_area = wing_geo["areas"]["ref"]
+    ref_area = wing_geo["S_ref"]
 
     
     #
@@ -51,7 +51,6 @@ def calc_friction_drag_main(aircraft_geo, wings_aero, mtow,
     #
     
     flap_drag_dict_wing = calc_flap_drag(wing_geo, ref_area)
-    flap_drag_dict_htp  = calc_flap_drag(htp_geo, ref_area)
     
     gear_drag_dict = calc_gear_drag(mtow, ref_area)
     failed_eng_drag_dict = calc_failed_eng(eng_geo, ref_area)
@@ -71,10 +70,9 @@ def calc_friction_drag_main(aircraft_geo, wings_aero, mtow,
     cd_failed_eng = failed_eng_drag_dict["cd"]
     
     cd_0  = cd_fus + cd_wing + cd_htp + cd_vtp + cd_eng
-    cd_0 += cd_flaps_wing + cd_gear + cd_failed_eng
      
     out_dict = {
-        "cd_0": cd_0,
+        "cd_0_clean": cd_0,
         "drag_info": {
             "fus": fus_drag_dict,
             "wing": wing_drag_dict,
@@ -84,7 +82,7 @@ def calc_friction_drag_main(aircraft_geo, wings_aero, mtow,
             },
         
         "gear": cd_gear,
-        "wing_flaps": cd_flaps_wing,
+        "flaps": cd_flaps_wing,
         "failed_eng": cd_failed_eng,
         }
 
@@ -137,11 +135,11 @@ def calc_re_cf(flow_data, lenght,
 
 def calc_fus_drag(fus_geo, flow_data, ref_area):
     
-    l_fus = fus_geo["geo"]["l"]
-    h_fus = fus_geo["geo"]["h"]
-    w_fus = fus_geo["geo"]["w"]
-    front_area = fus_geo["vol_area"]["S_front"]
-    wett_area  = fus_geo["vol_area"]["S_wett"]
+    l_fus = fus_geo["l"]
+    h_fus = fus_geo["h"]
+    w_fus = fus_geo["w"]
+    front_area = np.pi/4 * h_fus * w_fus
+    wett_area  = fus_geo["S_wett"]
     
     re_number, c_f = calc_re_cf(flow_data, l_fus)
         
@@ -152,7 +150,7 @@ def calc_fus_drag(fus_geo, flow_data, ref_area):
     
     form_factor = 1 + 60 / l_d_ratio ** 3 + l_d_ratio / 400
     
-    drag_area = wett_area * c_f * form_factor
+    drag_area = wett_area * c_f * form_factor * 1.1
     
     return {
         "re": re_number,
@@ -164,13 +162,12 @@ def calc_fus_drag(fus_geo, flow_data, ref_area):
 
 
 
-def calc_wing_drag(wing_geo, flow_data, ref_area,
-                   method="raymer1993"):
+def calc_wing_drag(wing_geo, flow_data, ref_area):
     
-    mac = wing_geo["lenghts"]["MAC"]    
-    t_c_ratio = wing_geo["base_geo"]["t_c"]
-    sweep = wing_geo["sweep"]["25"]
-    wett_area = wing_geo["areas"]["wett"]
+    mac = wing_geo["MAC"]    
+    t_c_ratio = wing_geo["t_c"]
+    sweep = wing_geo["sweep"]
+    wett_area = wing_geo["S_wett"]
     
     mach = flow_data["Ma"]
     
@@ -191,9 +188,9 @@ def calc_wing_drag(wing_geo, flow_data, ref_area,
     elif wing_config == "T-tail":
         inter_factor = 1.03
     else:
-        inter_factor = 1
+        inter_factor = 1.02
         
-    drag_area = wett_area * c_f * form_factor
+    drag_area = wett_area * c_f * form_factor * 1.1
     
     return {
         "re": re_number,
@@ -208,16 +205,16 @@ def calc_wing_drag(wing_geo, flow_data, ref_area,
 
 def calc_eng_drag(eng_geo, n_eng, flow_data, ref_area,):
     
-    S_wett = eng_geo["areas"]["S_wett"]
-    l_eng = eng_geo["l_core"] + eng_geo["l_bypass"] / 2
-    d_eng = eng_geo["d_fan_outer"]
+    S_wett = eng_geo["S_wett"]
+    l_eng = eng_geo["l_nacc_core"]
+    d_eng = eng_geo["d_nacc_fan"]
     
     re, c_f = calc_re_cf(flow_data, l_eng)
     
     form_f = 1 + 0.35 / (l_eng / d_eng)
     inter_f = 1.3
         
-    drag_area = S_wett * form_f * inter_f * c_f * n_eng
+    drag_area = S_wett * form_f * inter_f * c_f * n_eng * 1.1
     
     return {
         "re": re,
@@ -245,8 +242,8 @@ def calc_flap_drag(wing_geo, ref_area):
     rel_deflection = 1
      
     exp_area = wing_geo["S_exp"]
-    flap_type = wing_geo["te_flap"]
-    slat_type = wing_geo["le_flap"]
+    flap_type = wing_geo["te_flaps"]
+    slat_type = wing_geo["le_flaps"]
     
     if flap_type != "none":
         cd_flap = .040 * rel_deflection

@@ -20,7 +20,7 @@ def calc_eng_geo(ac_def, ac_geo):
     track = ac_def["gear"]["track"]
 
     x_nlg = ac_geo["fus"]["l_nose"]
-    x_mlg = ac_geo["wing"]["coordinates"]["MAC"][0]
+    x_mlg = ac_geo["wing"]["coord"]["MAC"][0]
     x_mlg += ac_geo["wing"]["MAC"] * .5
 
 

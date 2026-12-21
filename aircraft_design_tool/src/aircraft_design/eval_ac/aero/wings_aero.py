@@ -13,16 +13,16 @@ def calc_wings_aero_main(ac_geo):
 
         if wing_name == "wing":
             flap_def = {
-                "te_flap": wing_geo["te_flap"],
-                "le_flap": wing_geo["le_flap"],
-                "share_flap": .8,
+                "te_flaps": wing_geo["te_flaps"],
+                "le_flaps": wing_geo["le_flaps"],
+                "share_flaps": .8,
                 "cl_max_base": 1.5,
             }
         else:
             flap_def = {
-                "te_flap": "plain",
-                "le_flap": "none",
-                "share_flap": 1.,    
+                "te_flaps": "plain",
+                "le_flaps": "none",
+                "share_flaps": 1.,    
                 "cl_max_base": 1.,            
             }
         if wing_name == "vtp":
@@ -111,18 +111,18 @@ def calc_delta_cl_flaps(wing_geo, flap_def):
     te_sweep = wing_geo["sweep"]
     
     exp_area_ratio  = wing_geo["S_exp"] / wing_geo["S_ref"]
-    share_flap = flap_def["share_flap"]
+    share_flap = flap_def["share_flaps"]
     
     flap_type_dict = {"plain": .8, "split": .9, 
                       "1_slot": 1.3, "2_solt": 1.6,
                       "1_fowler": 1.6, "2_fowler": 1.9, "3_fowler": 2.2,
                       "slat": .4, "none": 0,}
     
-    delta_cl_slat = flap_type_dict[flap_def["le_flap"]] * .9
+    delta_cl_slat = flap_type_dict[flap_def["le_flaps"]] * .9
     delta_cl_slat *= exp_area_ratio * np.cos(le_sweep)
         
     
-    delta_cl_flap = flap_type_dict[flap_def["te_flap"]] * .9
+    delta_cl_flap = flap_type_dict[flap_def["te_flaps"]] * .9
     delta_cl_flap *= exp_area_ratio * np.cos(te_sweep) * share_flap
                     
     return delta_cl_slat, delta_cl_flap
@@ -157,11 +157,11 @@ def calc_downwash_grad(wing_geo, htp_geo, cl_alpha_wing):
     tapper = wing_geo["taper"]
     b_wing = wing_geo["b"]
 
-    x_wing = wing_geo["coordinates"]["MAC"][0]
-    z_wing = wing_geo["coordinates"]["MAC"][2]
+    x_wing = wing_geo["coord"]["MAC"][0]
+    z_wing = wing_geo["coord"]["MAC"][2]
 
-    x_htp = htp_geo["coordinates"]["MAC"][0]
-    z_htp = htp_geo["coordinates"]["MAC"][2]
+    x_htp = htp_geo["coord"]["MAC"][0]
+    z_htp = htp_geo["coord"]["MAC"][2]
 
     z_h = abs(z_htp-z_wing)
     l_h = x_htp - x_wing

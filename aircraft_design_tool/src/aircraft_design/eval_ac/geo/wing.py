@@ -89,16 +89,16 @@ def calc_wing_geo(wing_def, is_vtp, w_fus, x_r, z_r):
         "fuel_center": V_fuel_center,
         "fuel_wing": V_fuel_wing,
 
-        "coordinates":{
+        "coord":{
             "root": xyr_root,
             "MAC":  xyz_mid,
             "tip": xyz_tip,
         }
     }
 
-    if "te_flap" in wing_def:
-        out_dict["te_flap"] = wing_def["te_flap"]
-        out_dict["le_flap"] = wing_def["le_flap"]
+    if "te_flaps" in wing_def:
+        out_dict["te_flaps"] = wing_def["te_flaps"]
+        out_dict["le_flaps"] = wing_def["le_flaps"]
 
     return out_dict
 

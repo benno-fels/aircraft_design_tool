@@ -30,8 +30,8 @@ def calc_neutral_point(ac_geo, wings_aero):
     S_main = main_wing_geo["S_ref"]
     S_aux  =  aux_wing_geo["S_ref"]
     
-    x_main = main_wing_geo["coordinates"]["MAC"][0]
-    x_aux  =  aux_wing_geo["coordinates"]["MAC"][0]
+    x_main = main_wing_geo["coord"]["MAC"][0]
+    x_aux  =  aux_wing_geo["coord"]["MAC"][0]
     
     main_wing_aero = wings_aero["wing"]
     aux_wing_aero  = wings_aero["htp"]
@@ -78,8 +78,8 @@ def calc_fwd_ctrl_point(ac_geo, wings_aero):
     c_wing = ac_geo["wing"]["MAC"]
     c_htp  = ac_geo["htp"]["MAC"]
 
-    x_wing = ac_geo["wing"]["coordinates"]["MAC"][0]
-    x_htp  = ac_geo["htp"]["coordinates"]["MAC"][0]
+    x_wing = ac_geo["wing"]["coord"]["MAC"][0]
+    x_htp  = ac_geo["htp"]["coord"]["MAC"][0]
     l_h = x_htp - x_wing
 
     cl_max_wing_fe = wings_aero["wing"]["cl_max_fe"]
