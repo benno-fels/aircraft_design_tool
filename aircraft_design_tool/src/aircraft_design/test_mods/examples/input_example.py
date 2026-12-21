@@ -39,8 +39,8 @@ def return_input_file():
         "taper": 0.3, 
         "sweep": .5,
         "config": "high",
-        "te_flap": "1_fowler",
-        "le_flap": "slat",
+        "te_flaps": "1_fowler",
+        "le_flaps": "slat",
     }
 
     htp_dict = {
@@ -85,15 +85,15 @@ def return_input_file():
     #
 
     general_dict = {
-        "h_cr": 10e3,
-        "M_cr": .8,
+        "h_cr": 11e3,
+        "Ma_cr": .8,
         "H_fuel": 42e6,
         "rho_fuel": 800,
     }
 
     weights_dict = {
-        "MTOW": 400e3,
-        "MZFW": 350e3 
+        "MTOW": 550e3,
+        "MZFW": 450e3 
     }
 
     #

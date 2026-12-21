@@ -152,7 +152,7 @@ def rearange_output(input_dict):
 def draw_front(wing_dict):
     
     is_vtp = wing_dict["is_vtp"]
-    coordinates_dict = wing_dict["coordinates"]
+    coordinates_dict = wing_dict["coord"]
     
     z_root = coordinates_dict["root"][2]
     y_root = coordinates_dict["root"][1]
@@ -208,7 +208,7 @@ def draw_front(wing_dict):
 def draw_side(wing_dict):
     
     is_vtp = wing_dict["is_vtp"]
-    coordinates_dict = wing_dict["coordinates"]
+    coordinates_dict = wing_dict["coord"]
 
         
     x_root = coordinates_dict["root"][0]
@@ -242,7 +242,7 @@ def draw_side(wing_dict):
 def draw_top(wing_dict):
     
     is_vtp = wing_dict["is_vtp"]
-    coordinates_dict = wing_dict["coordinates"]
+    coordinates_dict = wing_dict["coord"]
         
     x_root = coordinates_dict["root"][0]
     y_root = coordinates_dict["root"][1]
@@ -272,7 +272,7 @@ def draw_top(wing_dict):
 def draw_flt_ctrls(wing_dict, wing_name):
     
     is_vtp = wing_dict["is_vtp"]
-    coord_dict = wing_dict["coordinates"]
+    coord_dict = wing_dict["coord"]
     
     c_t = wing_dict["c_t"]
     c_r = wing_dict["c_r"]

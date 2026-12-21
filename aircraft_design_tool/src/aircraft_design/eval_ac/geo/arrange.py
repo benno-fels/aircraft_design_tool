@@ -50,8 +50,8 @@ def arrange_fus_wings(ac_def):
     vtp_dict = wing_py.calc_wing_geo(ac_def["vtp"], True, 0, x_vtp, z_vtp)
 
     if ac_def["htp"]["config"] == "T_tail":
-        x_htp = vtp_dict["coordinates"]["tip"][0]
-        z_htp = vtp_dict["coordinates"]["tip"][2]
+        x_htp = vtp_dict["coord"]["tip"][0]
+        z_htp = vtp_dict["coord"]["tip"][2]
         w_f_htp = 0
     else:
         x_htp = x_vtp
@@ -85,7 +85,7 @@ def arrange_eng(ac_def, ac_geo):
     d_fan  = eng_geo_dict["d_fan"]
     d_core = eng_geo_dict["d_nacc_core"]
         
-    wing_coord = wing_geo_dict["coordinates"]
+    wing_coord = wing_geo_dict["coord"]
     x_base = wing_coord["root"][0]
     y_base = wing_coord["root"][1]
     z_base = wing_coord["root"][2]

@@ -76,6 +76,7 @@ def calc_long_section(fus_def, fus_dict):
     fus_dict["l_nose"] = l_nose
     fus_dict["l_tail"] = l_tail
     fus_dict["l"] = l
+    fus_dict["S_wett"] = (l - (l_nose + l_tail) * .7) * (w**2 + h**2)**.5 * 3.141
 
     #
     # deck dimensions
